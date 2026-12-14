@@ -19,6 +19,15 @@ app.use(bodyParser.json({ limit: '10mb' }));
 // ----------------------------------------------------
 // 1. مسار استقبال البيانات (POST Endpoint)
 // ----------------------------------------------------
+
+const path = require('path');
+
+app.use(express.static(path.join(__dirname, 'public')));
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
 app.post('/api/receive', (req, res) => {
     const data = req.body;
     console.log('📥 Data received:', JSON.stringify(data, null, 2));
