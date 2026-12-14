@@ -3,9 +3,6 @@ const bodyParser = require('body-parser');
 const cors = require('cors');
 const app = express();
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Server live on port ${PORT}`);
-});
 
 // قاعدة بيانات وهمية لتخزين البيانات المستلمة
 let records = [];
@@ -77,10 +74,7 @@ app.delete('/api/data', (req, res) => {
     res.status(200).json({ success: true, message: 'All records cleared' });
 });
 
-
-// تشغيل الخادم
-app.listen(PORT, () => {
-    console.log(`🚀 DIG Server running on port ${PORT}`);
-});
-
 // ** ملاحظة:** لكي يعمل هذا السيرفر بشكل كامل، يجب تشغيله عبر `node server.js`
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server live on port ${PORT}`);
+});
