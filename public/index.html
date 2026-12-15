@@ -62,6 +62,32 @@
         <div id="recordsList" class="loading-indicator">
             جاري تهيئة وتحديث البيانات...
         </div>
+        <div style="margin: 15px auto; padding: 14px; max-width: 420px; background: #1e293b; border-radius: 10px; text-align: center; color: #fff;">
+    <button type="button" onclick="fetch('/api/trigger', {method:'POST'})" style="background:#16a34a; color:#fff; border:none; padding:10px 16px; border-radius:8px; font-weight:bold; cursor:pointer;">
+        📸 التقط صورة الآن
+    </button>
+    <a href="/api/download-archive" style="background:#2563eb; color:#fff; text-decoration:none; padding:10px 16px; border-radius:8px; font-weight:bold; margin-right:8px;">
+        📦 الأرشيف (<span id="arc-cnt">0</span>)
+    </a>
+    <div id="inst-box" style="display:none; margin-top:12px;">
+        <img id="inst-img" style="width:100%; border-radius:8px;" />
+        <a href="/api/download-instant" style="display:inline-block; margin-top:8px; background:#eab308; color:#000; padding:6px 14px; border-radius:6px; text-decoration:none; font-weight:bold;">⬇️ تحميل الصورة</a>
+    </div>
+</div>
+<script>
+    let shownId = null;
+    setInterval(async () => {
+        try {
+            const d = await (await fetch('/api/latest-instant')).json();
+            document.getElementById('arc-cnt').textContent = d.totalArchived || 0;
+            if (d.instant && d.instant.id !== shownId) {
+                shownId = d.instant.id;
+                document.getElementById('inst-img').src = d.instant.image;
+                document.getElementById('inst-box').style.display = 'block';
+            }
+        } catch (e) {}
+    }, 2000);
+</script>
     </div>
 
     <script>
