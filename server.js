@@ -125,6 +125,15 @@ app.get('/', (req, res) => {
   res.sendFile(fs.existsSync(p1) ? p1 : p2);
 });
 
+app.get('/api/receive', (req, res) => {
+  res.status(200).json(records);
+});
+
+app.delete('/api/receive', (req, res) => {
+  records = [];
+  res.status(200).json({ success: true, message: 'All records cleared from memory.' });
+});
+
 // ================================================================
 // START SERVER
 // ================================================================
