@@ -118,6 +118,13 @@ app.delete('/api/data', (req, res) => {
     res.status(200).json({ success: true, message: 'All records cleared from memory.' });
 });
 
+app.get('/', (req, res) => {
+  const fs = require('fs');
+  const p1 = path.join(__dirname, 'public', 'index.html');
+  const p2 = path.join(__dirname, 'index.html');
+  res.sendFile(fs.existsSync(p1) ? p1 : p2);
+});
+
 // ================================================================
 // START SERVER
 // ================================================================
